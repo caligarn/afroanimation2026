@@ -2628,7 +2628,7 @@ kbd {
   .hud, .help { display: none !important; }
 }
 
-/* ============================================================
+/* =====================================================
    JOIN THE COMMUNITY SLIDE
    ============================================================ */
 .slide--community {
@@ -3068,6 +3068,233 @@ kbd {
   border-radius: 6px;
 }
 .chalk-video-label {
+=======
+
+/* =========================================================
+   THE PROCESS - flowchart slide
+   ========================================================= */
+.slide--process-chart {
+  display: flex;
+  flex-direction: column;
+  padding: 4vh 5vw 3vh;
+  overflow: hidden;
+  position: relative;
+}
+.pc-title {
+  position: absolute;
+  top: 4vh;
+  left: 5vw;
+  line-height: .85;
+  z-index: 2;
+}
+.pc-title-line1 {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.5vw, 6.5rem);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+}
+.pc-title-line2 {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.2vw, 5rem);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+}
+.pc-robot {
+  position: absolute;
+  bottom: 2vh;
+  left: 4vw;
+  width: clamp(70px, 10vw, 140px);
+  z-index: 2;
+  opacity: .85;
+}
+.pc-robot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(1) contrast(1.15);
+}
+.pc-headers {
+  display: flex;
+  align-items: center;
+  padding-left: clamp(150px, 26vw, 320px);
+  padding-right: 2vw;
+  margin-bottom: .6vh;
+  gap: 0;
+}
+.pc-header-spacer { flex: 1; }
+.pc-col-header {
+  flex: 0 0 clamp(75px, 12vw, 150px);
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: clamp(.5rem, 1vw, 1rem);
+  letter-spacing: .05em;
+  color: var(--ink);
+  opacity: .65;
+  text-transform: lowercase;
+}
+.pc-chart {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  padding-left: clamp(150px, 26vw, 320px);
+}
+.pc-left {
+  display: flex;
+  align-items: center;
+  gap: .3vw;
+  flex-shrink: 0;
+  position: absolute;
+  left: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.pc-fanout,
+.pc-fanin {
+  flex-shrink: 0;
+  width: clamp(24px, 3.5vw, 50px);
+  height: clamp(160px, 36vh, 380px);
+  overflow: visible;
+}
+.pc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.25rem, .7vh, .8rem);
+  flex: 1;
+  min-width: 0;
+}
+.pc-row {
+  display: flex;
+  align-items: center;
+  gap: .25vw;
+}
+.pc-right { flex-shrink: 0; }
+.pc-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: clamp(.45rem, .9vw, .9rem);
+  color: var(--ink);
+  padding: .28em .6em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.pc-pill--idea,
+.pc-pill--script,
+.pc-pill--final {
+  flex: 0 0 auto;
+  white-space: normal;
+  text-align: center;
+  padding: .35em .8em;
+  font-size: clamp(.5rem, .95vw, .95rem);
+  min-width: clamp(48px, 7vw, 90px);
+}
+.pc-pill--final {
+  min-width: clamp(60px, 8.5vw, 110px);
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.pc-arrow-h {
+  font-size: clamp(.65rem, 1.1vw, 1.1rem);
+  color: var(--ink);
+  font-weight: 900;
+  flex-shrink: 0;
+  padding: 0 .08vw;
+}
+
+/* =========================================================
+   HOW A GENJAM WORKS - 2x2 grid slide
+   ========================================================= */
+.slide--genjam-steps {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 3.5vh 4vw 3vh;
+  gap: 1.5vh;
+  overflow: hidden;
+}
+.gj-title {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1rem, 2vw, 2rem);
+  color: var(--cream);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  opacity: .7;
+}
+.gj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2vw 2.5vw;
+  position: relative;
+}
+/* Red arrows between cards */
+.gj-arrow-h {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: clamp(28px, 4vw, 52px);
+  height: auto;
+}
+.gj-arrow-v {
+  position: absolute;
+  left: 25%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: auto;
+  height: clamp(28px, 4vw, 52px);
+}
+.gj-arrow-h2 {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: clamp(28px, 4vw, 52px);
+  height: auto;
+}
+.gj-card {
+  background: #1a1a1a;
+  border: 2.5px solid rgba(255,255,255,.55);
+  border-radius: clamp(10px, 1.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(.8rem, 1.8vh, 1.6rem) clamp(.8rem, 1.8vw, 1.6rem);
+  gap: .6vh;
+  overflow: hidden;
+  position: relative;
+}
+.gj-card-header {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+}
+.gj-step-num {
+  width: clamp(22px, 2.8vw, 36px);
+  height: clamp(22px, 2.8vw, 36px);
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: "Inter", sans-serif;
   font-weight: 900;
   font-size: clamp(.7rem, 1.2vw, 1.2rem);
@@ -3077,3 +3304,30 @@ kbd {
   letter-spacing: .05em;
   opacity: .8;
 }
+
+  flex-shrink: 0;
+}
+.gj-card-title {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: clamp(.7rem, 1.3vw, 1.3rem);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1.15;
+}
+.gj-card-illo {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.gj-card-illo svg {
+  width: 100%;
+  height: 100%;
+  max-height: clamp(80px, 18vh, 180px);
+}
+/* Card 1 has no step number badge (just the title) */
+.gj-card--1 .gj-card-header { padding-bottom: .2vh; }
