@@ -3727,26 +3727,20 @@ kbd {
   min-height: 0;
   overflow: hidden;
 }
-.ai-example__frame--video iframe {
+.ai-example__frame--video iframe,
+.ai-example__frame--video video {
   width: 100%;
-  aspect-ratio: 16 / 9;
   height: auto;
   max-height: 65vh;
   border: 0;
   border-radius: 6px;
   display: block;
+  background: var(--ink);
 }
-.ai-example__frame--tweet {
-  background: var(--cream);
-  align-items: stretch;
-  justify-content: center;
-  overflow-y: auto;
-  max-height: 70vh;
-}
-.ai-example__frame--tweet > .twitter-tweet {
-  margin: 0 auto !important;
-  max-width: 540px;
-}
+.ai-example__frame--video iframe { aspect-ratio: 16 / 9; }
+/* The two X-sourced clips are vertical-ish (originally portrait tweets);
+   let the browser size them to their native aspect within the frame. */
+.ai-example__frame--video video { object-fit: contain; max-width: 100%; }
 .ai-example__cap {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-weight: 700;
