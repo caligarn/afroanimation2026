@@ -3319,3 +3319,78 @@ kbd {
   margin-top: .5rem;
   display: block;
 }
+
+/* ── slide--why-ai: two-column layout — bullet facts left, big video right ── */
+.slide--why-ai {
+  display: flex;
+  flex-direction: column;
+  padding: 3vh 4vw 3vh;
+  gap: 0;
+}
+.why-ai-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2vw;
+  flex: 1;
+  min-height: 0;
+  align-items: start;
+}
+.why-ai-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+  min-height: 0;
+}
+.why-ai-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .55vh;
+}
+.why-ai-list .fact {
+  padding: .55rem .9rem;
+  margin: 0;
+  min-height: 0;
+}
+.why-ai-list .fact .fact__b {
+  font-size: clamp(.85rem, 1.3vw, 1.25rem);
+  line-height: 1.3;
+  margin: 0;
+  font-weight: 600;
+}
+.why-ai-right {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+.why-ai-video-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 7px 7px 0 var(--ink);
+  overflow: hidden;
+  background: var(--ink);
+  min-height: clamp(260px, 55vh, 520px);
+}
+.why-ai-video-card video {
+  flex: 1;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 0;
+}
+.why-ai-video-label {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-hand);
+  font-size: clamp(.9rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  text-align: center;
+  padding: .5rem 1rem;
+  letter-spacing: .06em;
+  flex-shrink: 0;
+}
