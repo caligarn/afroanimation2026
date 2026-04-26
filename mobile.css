@@ -4,6 +4,68 @@
    Imported after styles.css.
    ========================================================================== */
 
+/* ---------- MOBILE RENDERING SHARPNESS ----------
+   Two things make the deck look blurry on phones:
+   1. `will-change: transform` on a 61-slide-wide flex container creates a
+      single GPU layer wider than iOS Safari's max texture size (~4096px).
+      The browser downsamples the layer to fit, softening every glyph.
+   2. The entrance `filter: blur()` on every direct child of every slide
+      forces a filter compositing layer per slide; on weaker mobile GPUs
+      this can lag a frame or render at sub-DPR resolution, leaving the
+      slide visibly fuzzy on first paint.
+   Both are mobile-only fixes — desktop keeps the cinematic blur entrance.
+   ============================================================================ */
+@media (max-width: 768px) {
+  .deck {
+    will-change: auto;
+  }
+
+  /* Drop the 3D rendering context on mobile. With perspective +
+     preserve-3d, the browser renders the slide as a 3D-aware layer, and
+     on lower-DPR phones the glyph rasterization within that layer is
+     visibly soft. The mobile entrance animations don't use 3D, so this
+     is safe. */
+  .slide {
+    perspective: none;
+    transform-style: flat;
+  }
+
+  /* Strip the blur filter from the base state and from animation keyframes.
+     `!important` outside the keyframes beats animation values per the
+     CSS cascade spec — this lets the transform / opacity portion of every
+     entrance animation play while the blur step is suppressed.
+     Covers bio, fd, schnozzo, quote, and any other slide-specific
+     animations that include a `filter: blur(...)` keyframe. */
+  .slide > *,
+  .slide.is-active > *,
+  .slide.is-active .bio-photo,
+  .slide.is-active .bio-content,
+  .slide.is-active .fd-logo,
+  .slide.is-active .fd-content,
+  .slide.is-active .schnozzo-text,
+  .slide.is-active .schnozzo-frame {
+    filter: none !important;
+  }
+  .slide.is-active > * {
+    /* Replace the keyframes with a non-blur variant for mobile */
+    animation-name: slide-enter-mobile;
+  }
+  @keyframes slide-enter-mobile {
+    0%   { opacity: 0; transform: translate3d(0, 24px, 0) scale(.97); }
+    100% { opacity: 1; transform: translate3d(0, 0,   0) scale(1);   }
+  }
+  /* Title-style slides also get a non-blur variant */
+  .slide--title.is-active > *,
+  .slide--cta.is-active > *,
+  .slide--center.is-active > * {
+    animation-name: slide-zoom-mobile;
+  }
+  @keyframes slide-zoom-mobile {
+    0%   { opacity: 0; transform: scale(.85); }
+    100% { opacity: 1; transform: scale(1);   }
+  }
+}
+
 /* ---------- GLOBAL: tighten padding on small screens ---------- */
 @media (max-width: 768px) {
   .slide {

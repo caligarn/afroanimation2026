@@ -23,7 +23,11 @@
   };
 
   const render = () => {
-    deck.style.transform = `translate3d(${-index * 100}vw, 0, 0)`;
+    // Use integer pixel offsets instead of `vw` units. Sub-pixel transforms
+    // force the GPU to bilinearly filter the layer, which reads as soft /
+    // blurry text on mobile. Rounding the offset keeps glyphs crisp.
+    const offset = Math.round(index * window.innerWidth);
+    deck.style.transform = `translate3d(${-offset}px, 0, 0)`;
     bar.style.height = `${((index + 1) / total) * 100}%`;
     curEl.textContent = index + 1;
 
@@ -164,6 +168,17 @@
 
   // ---------- Hash sync (back/forward buttons) ----------
   window.addEventListener('hashchange', () => go(fromHash()));
+
+  // ---------- Resize / orientation change ----------
+  // Pixel-rounded deck offset depends on innerWidth; recompute when it
+  // changes (rotation, address-bar collapse, window resize).
+  let resizeRaf = 0;
+  const onResize = () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; render(); });
+  };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
 
   // ---------- Init ----------
   index = fromHash();
